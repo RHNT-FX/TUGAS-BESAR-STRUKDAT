@@ -41,7 +41,7 @@ Untuk menjamin orisinalitas dan mencegah kesamaan antar kelompok, kelas dibagi m
 
 ---
 
-## 💡 Rincian Spesifikasi Setiap Tema
+## 💡 Rincian Spesifikasi Setiap Tema (CONTOH DAN TIDAK BOLEH SAMA)
 
 ### Kelompok 1: *The Programmer's Nightmare*
 - **Contoh Kata Kunci**: `segfault`, `merge conflict`, `spaghetti code`, `production`, `revisi`, `memory leak`, `infinite loop`.
