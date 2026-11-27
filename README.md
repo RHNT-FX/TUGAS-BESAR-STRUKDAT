@@ -108,13 +108,14 @@ Untuk menjamin orisinalitas dan mencegah kesamaan antar kelompok, kelas dibagi m
 
 ---
 
-## 🎨 ARAHAN WAJIB: KUSTOMISASI UI (AGAR TIAP KELOMPOK BEDA TOTAL)
+## 🎨 ARAHAN KUSTOMISASI UI & KREATIVITAS
 
-> ⛔ **PENTING: DILARANG MENGUMPULKAN APLIKASI DENGAN TAMPILAN DEFAULT TEMPLATE (ABU-ABU GELAP BAWAAN)!**  
-> Setiap kelompok **wajib merombak minimal 4 aspek antarmuka visual** berikut agar sesuai dengan tema kelompok masing-masing. Penilaian estetika & kesesuaian tema bernilai **20%** dari total nilai tubes.
+Setiap kelompok **bebas memilih pendekatan pengembangan antarmuka (UI/UX)**:
+1. **Menggunakan Template UI yang Disediakan**: Memanfaatkan starter template Dear ImGui + SDL2 yang ada di repositori ini, lalu merancang layout, tombol, input, dan panelnya sendiri.
+2. **Membuat UI Sendiri dari Nol**: Menggunakan pustaka GUI C++ lain pilihan kelompok (seperti Qt, Raylib, wxWidgets, SFML, dll).
 
-### 1. Aturan UI
-Setiap kelompok wajib membuat UI/UX yang berkaitan dengan tema kelompoknya masing masing, buat sekreatif mungkin, tidak boleh sama dengan template UI/UX yang sudah tersedia
+> 💡 **Ketentuan UI**:  
+> Mahasiswa bebas mau memakai template UI yang disediakan atau membuat UI sendiri dari nol. Yang terpenting, setiap kelompok wajib membuat antarmuka (UI/UX) yang kreatif, menarik, dan selaras dengan tema kelompok masing-masing!
 
 ---
 
