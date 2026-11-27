@@ -1,9 +1,6 @@
 #include <iostream>
 #include <string>
 #include <algorithm>
-#include <fstream>
-#include <sstream>
-#include <vector>
 
 #include <SDL.h>
 #include "../libs/imgui/imgui.h"
@@ -11,12 +8,11 @@
 #include "../libs/imgui/imgui_impl_sdlrenderer2.h"
 
 #include "../include/EasterEgg.hpp"
-#include "../include/EasterEggSample.hpp"
 #include "../include/RedBlackTree.hpp"
 #include "../include/HashMap.hpp"
 #include "../include/ThemeHelper.hpp"
 
-// Utility: Ubah string menjadi lowercase
+// Utility sederhana: Ubah string menjadi lowercase
 std::string toLower(const std::string& str) {
     std::string s = str;
     std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c){ return std::tolower(c); });
@@ -24,16 +20,17 @@ std::string toLower(const std::string& str) {
 }
 
 int main(int argc, char* argv[]) {
+    (void)argc; (void)argv;
+
     // 1. Inisialisasi SDL
     if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_TIMER | SDL_INIT_GAMECONTROLLER) != 0) {
         std::cerr << "Error SDL_Init: " << SDL_GetError() << std::endl;
         return -1;
     }
 
-    // Buat Window & Renderer
     SDL_WindowFlags window_flags = (SDL_WindowFlags)(SDL_WINDOW_RESIZABLE | SDL_WINDOW_ALLOW_HIGHDPI);
     SDL_Window* window = SDL_CreateWindow(
-        "Kamus Gimmick C++ — Praktikum Struktur Data",
+        "Kamus Gimmick C++ — Starter UI Template",
         SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
         900, 680, window_flags
     );
@@ -56,67 +53,36 @@ int main(int argc, char* argv[]) {
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
 
     // Styling Default (MAHASISWA WAJIB GANTI SESUAI TEMA KELOMPOK!)
-    // Contoh mengganti ke tema kelompok:
-    // ThemeHelper::applyProgrammerTheme();
-    // ThemeHelper::applyGamerTheme();
-    // ThemeHelper::applyJakselTheme();
-    // ThemeHelper::applyCryptoTheme();
+    // Buka include/ThemeHelper.hpp untuk melihat referensi kustomisasi warna
     ImGui::StyleColorsDark();
     ImGuiStyle& style = ImGui::GetStyle();
     style.WindowRounding = 8.0f;
     style.FrameRounding = 5.0f;
-    style.ItemSpacing = ImVec2(10.0f, 8.0f);
 
     ImGui_ImplSDL2_InitForSDLRenderer(window, renderer);
     ImGui_ImplSDLRenderer2_Init(renderer);
 
-    // 3. Setup Struktur Data & Pemuatan Data
-    // Catatan: Mahasiswa bisa menggunakan RedBlackTree ATAU CustomHashMap sesuai undian kelompok!
-    RedBlackTree dictIDtoEN;
-    RedBlackTree dictENtoID;
+    // ========================================================================
+    // TODO KELOMPOK: INISIALISASI STRUKTUR DATA & DAFTARKAN EASTER EGG KALIAN
+    // ========================================================================
+    // Contoh untuk kelompok jalur Red-Black Tree:
+    // RedBlackTree dictIDtoEN;
+    // RedBlackTree dictENtoID;
+    //
+    // Contoh untuk kelompok jalur Custom Hash Map:
+    // CustomHashMap dictIDtoEN;
+    // CustomHashMap dictENtoID;
+    //
+    // [TODO]: Muat dataset kata dan pasangkan dengan objek EasterEgg buatan kalian!
+    // ========================================================================
 
-    // Daftarkan beberapa contoh Easter Egg
-    MemeEasterEgg* memeBodoh = new MemeEasterEgg("assets/bodoh.png", "Kenapa kamu cari kata ini? Meme Bodoh Terpicu!");
-    MemeEasterEgg* memeBohong = new MemeEasterEgg("assets/bohong.jpg", "Detektor Kebohongan Aktif!");
-    MatrixEasterEgg* matrixSegfault = new MatrixEasterEgg();
-
-    // Sisipkan kata sampel ke RBT
-    dictIDtoEN.insert("bodoh", "stupid", memeBodoh);
-    dictENtoID.insert("stupid", "bodoh", memeBodoh);
-
-    dictIDtoEN.insert("bohong", "deceive", memeBohong);
-    dictENtoID.insert("deceive", "bohong", memeBohong);
-
-    dictIDtoEN.insert("segfault", "segmentation fault (core dumped)", matrixSegfault);
-    dictENtoID.insert("segmentation fault", "segfault", matrixSegfault);
-
-    dictIDtoEN.insert("terimakasih", "thank you", nullptr);
-    dictENtoID.insert("thank you", "terimakasih", nullptr);
-
-    // Muat data tambahan dari dataset.csv jika ada
-    std::ifstream csvFile("data/dataset.csv");
-    if (csvFile.is_open()) {
-        std::string line;
-        std::getline(csvFile, line); // Skip header baris pertama
-        while (std::getline(csvFile, line)) {
-            std::stringstream ss(line);
-            std::string idWord, enWord, gimmickTag;
-            if (std::getline(ss, idWord, ',') && std::getline(ss, enWord, ',')) {
-                std::getline(ss, gimmickTag, ',');
-                dictIDtoEN.insert(toLower(idWord), toLower(enWord), nullptr);
-                dictENtoID.insert(toLower(enWord), toLower(idWord), nullptr);
-            }
-        }
-        csvFile.close();
-    }
-
-    // Variabel State UI
+    // State Antarmuka (UI)
     char inputBuffer[256] = "";
     std::string currentTranslation = "";
     EasterEgg* currentGimmick = nullptr;
     int currentMode = 0; // 0: Indonesia -> English, 1: English -> Indonesia
 
-    // 4. Main Event Loop
+    // Main Event Loop
     bool done = false;
     while (!done) {
         SDL_Event event;
@@ -128,12 +94,11 @@ int main(int argc, char* argv[]) {
                 done = true;
         }
 
-        // Mulai Frame ImGui
+        // Render Frame ImGui
         ImGui_ImplSDLRenderer2_NewFrame();
         ImGui_ImplSDL2_NewFrame();
         ImGui::NewFrame();
 
-        // Jendela Utama UI Aplikasi
         int winW, winH;
         SDL_GetWindowSize(window, &winW, &winH);
         ImGui::SetNextWindowPos(ImVec2(0, 0));
@@ -142,11 +107,11 @@ int main(int argc, char* argv[]) {
         ImGuiWindowFlags windowFlags = ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove;
         ImGui::Begin("MainWindow", nullptr, windowFlags);
 
-        // Header Judul
-        ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "KAMUS GIMMICK C++ — PUSAT PENELITIAN KATA RAHASIA");
+        // Header Title
+        ImGui::TextColored(ImVec4(0.4f, 0.8f, 1.0f, 1.0f), "KAMUS GIMMICK C++ — STARTER UI TEMPLATE");
         ImGui::Separator();
 
-        // 1. Selector Bahasa (Radio Buttons)
+        // 1. Selector Bahasa (Radio Button)
         ImGui::Text("Arah Terjemahan:");
         ImGui::SameLine();
         if (ImGui::RadioButton("Indonesia -> English", &currentMode, 0)) {
@@ -161,7 +126,7 @@ int main(int argc, char* argv[]) {
 
         ImGui::Spacing();
 
-        // 2. Baris Input & Output (2 Kolom berdampingan)
+        // 2. Baris Input & Output (2 Kolom)
         ImGui::Columns(2, "dictColumns", true);
 
         // Kolom Kiri: Input
@@ -169,7 +134,6 @@ int main(int argc, char* argv[]) {
         ImGui::SetNextItemWidth(-1);
         if (ImGui::InputText("##InputBox", inputBuffer, sizeof(inputBuffer))) {
             std::string query = toLower(inputBuffer);
-            // Hapus spasi di awal/akhir
             query.erase(0, query.find_first_not_of(" \t\n\r"));
             query.erase(query.find_last_not_of(" \t\n\r") + 1);
 
@@ -177,15 +141,29 @@ int main(int argc, char* argv[]) {
                 currentTranslation = "";
                 currentGimmick = nullptr;
             } else {
-                // Pencarian pada Struktur Data
-                RBTNode* result = (currentMode == 0) ? dictIDtoEN.search(query) : dictENtoID.search(query);
-                if (result) {
-                    currentTranslation = result->translation;
-                    currentGimmick = result->gimmick;
-                } else {
-                    currentTranslation = "[Kata tidak terdaftar di kamus ini]";
-                    currentGimmick = nullptr;
-                }
+                // ============================================================
+                // TODO KELOMPOK: PANGGIL PENCARIAN STRUKTUR DATA KALIAN
+                // ============================================================
+                // Hubungkan pencarian ke instance RBT / Hash Map kelompok kalian:
+                //
+                // std::string hasilArti;
+                // EasterEgg* hasilGimmick = nullptr;
+                // bool found = (currentMode == 0)
+                //     ? dictIDtoEN.search(query, hasilArti, hasilGimmick)
+                //     : dictENtoID.search(query, hasilArti, hasilGimmick);
+                //
+                // if (found) {
+                //     currentTranslation = hasilArti;
+                //     currentGimmick = hasilGimmick;
+                // } else {
+                //     currentTranslation = "[Kata tidak terdaftar]";
+                //     currentGimmick = nullptr;
+                // }
+                // ============================================================
+
+                // Placeholder sebelum mahasiswa menghubungkan struktur data mereka:
+                currentTranslation = "[Hubungkan ke search() struktur data kelompok kalian]";
+                currentGimmick = nullptr;
             }
         }
 
@@ -196,37 +174,34 @@ int main(int argc, char* argv[]) {
         ImGui::SetNextItemWidth(-1);
         ImGui::InputText("##OutputBox", (char*)currentTranslation.c_str(), currentTranslation.size() + 1, ImGuiInputTextFlags_ReadOnly);
 
-        ImGui::Columns(1); // Reset Kolom
+        ImGui::Columns(1);
 
         ImGui::Spacing();
         ImGui::Separator();
         ImGui::Spacing();
 
-        // 3. AREA GIMMICK PANE (Paling Menarik!)
+        // 3. AREA GIMMICK PANE
         ImGui::TextColored(ImVec4(1.0f, 0.8f, 0.3f, 1.0f), "=== AREA GIMMICK & EASTER EGG ===");
-        
-        // Buat Child Window khusus dengan border untuk area gimmick
+
         ImGui::BeginChild("GimmickPane", ImVec2(0, 0), true);
 
         if (currentGimmick != nullptr) {
-            // Render aksi visual Easter Egg
+            // Render visual Easter Egg jika kata kunci cocok
             currentGimmick->renderUI(renderer);
         } else {
-            // Placeholder saat belum ada Easter Egg yang aktif
+            // Placeholder instruksi untuk mahasiswa
             ImGui::Spacing();
-            ImGui::TextColored(ImVec4(0.5f, 0.5f, 0.5f, 1.0f), "Belum ada Easter Egg yang terpicu.");
-            ImGui::TextColored(ImVec4(0.6f, 0.6f, 0.6f, 1.0f), "Coba ketik kata-kata berikut di kotak input:");
-            ImGui::BulletText("bodoh  (memicu meme)");
-            ImGui::BulletText("bohong (memicu detektor)");
-            ImGui::BulletText("segfault (memicu efek terminal)");
+            ImGui::TextColored(ImVec4(0.5f, 0.5f, 0.5f, 1.0f), "Area ini akan me-render tampilan Easter Egg saat kata kunci cocok.");
             ImGui::Spacing();
-            ImGui::TextColored(ImVec4(0.4f, 0.7f, 0.4f, 1.0f), "[Tips Kelompok] Tambahkan minimal 10-15 kata rahasia sesuai tema kalian!");
+            ImGui::BulletText("Mahasiswa wajib membuat class turunan dari EasterEgg (include/EasterEgg.hpp).");
+            ImGui::BulletText("Lengkapi implementasi Red-Black Tree atau Custom Hash Map dari nol!");
+            ImGui::BulletText("Rombak tampilan UI ini sekreatif mungkin sesuai tema kelompok masing-masing.");
         }
 
         ImGui::EndChild();
         ImGui::End();
 
-        // Rendering ke Layar
+        // Render ke layar
         ImGui::Render();
         SDL_SetRenderDrawColor(renderer, 25, 25, 25, 255);
         SDL_RenderClear(renderer);
@@ -234,11 +209,7 @@ int main(int argc, char* argv[]) {
         SDL_RenderPresent(renderer);
     }
 
-    // 5. Cleanup
-    delete memeBodoh;
-    delete memeBohong;
-    delete matrixSegfault;
-
+    // Cleanup
     ImGui_ImplSDLRenderer2_Shutdown();
     ImGui_ImplSDL2_Shutdown();
     ImGui::DestroyContext();
