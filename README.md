@@ -220,12 +220,6 @@ kamus_app.exe      # (Windows)
 | **4. Dokumentasi & Sesi Demo / QnA** | **15%** | • README memuat cara build dan daftar cheat sheet kata kunci gimmick.<br>• Setiap anggota kelompok mampu menjelaskan baris kode dan algoritma saat diuji asdos. |
 | **Bonus (Opsional)** | **+10%** | Autocomplete kata saat mengetik, atau visualizer struktur data (grafik RBT/Hash bucket di UI). |
 
----
-
-## ⏱️ Alur Sesi Demo Pengujian (15 Menit per Kelompok)
-1. **5 Menit**: Mahasiswa mendemokan GUI kamus mereka, mengetik kata kunci, dan menunjukkan 3-5 Easter Egg paling kreatif buatan kelompok.
-2. **5 Menit**: Asisten Dosen melakukan uji batas (mengetik kata acak, menguji switch bahasa bolak-balik, menguji dataset).
-3. **5 Menit**: Bedah kode pointer dan algoritma (tanya jawab teknis per anggota kelompok untuk menguji pemahaman individu).
 
 ---
 *Selamat Berkarya dan Sukses Menjalani Tugas Besar Struktur Data!*
