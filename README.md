@@ -113,57 +113,8 @@ Untuk menjamin orisinalitas dan mencegah kesamaan antar kelompok, kelas dibagi m
 > ⛔ **PENTING: DILARANG MENGUMPULKAN APLIKASI DENGAN TAMPILAN DEFAULT TEMPLATE (ABU-ABU GELAP BAWAAN)!**  
 > Setiap kelompok **wajib merombak minimal 4 aspek antarmuka visual** berikut agar sesuai dengan tema kelompok masing-masing. Penilaian estetika & kesesuaian tema bernilai **20%** dari total nilai tubes.
 
-### 1. Perombakan Skema Warna (Color Palette / Themes)
-Ubah palet warna Dear ImGui melalui `ImGui::GetStyle().Colors[...]`. Lihat contoh preset siap pakai di file [`include/ThemeHelper.hpp`](include/ThemeHelper.hpp):
-- **Kelompok 1 (Programmer)**: Dominan Hitam Pekat + Hijau Fosfor CRT (`#00FF33`) + Font Monospace. Sudut jendela wajib lancip (`WindowRounding = 0.0f`).
-- **Kelompok 2 (Gamer)**: Ungu Gelap (`#140826`) + Aksen Neon Cyan (`#00F0FF`) + Hot Pink (`#FF007F`).
-- **Kelompok 3 (Jaksel)**: Pastel Aesthetic (Cream `#F5EBE0` + Muted Rose `#D5A6BD` + Text Dark Slate). Sudut tombol melengkung bulat (`WindowRounding = 12.0f`).
-- **Kelompok 4 (Wibu/Manga)**: Monokrom Komik (Putih Kertas `#FAFAFA` + Tinta Hitam `#111111` + Aksen Merah/Sakura `#FF69B4`).
-- **Kelompok 5 (Campus Life)**: Kuning Kertas Catatan (`#FFF9C4`) + Tinta Pena Biru Tua (`#0D47A1`).
-- **Kelompok 6 (Gen-Z)**: Hitam OLED + TikTok Cyan (`#25F4EE`) + TikTok Red (`#FE2C55`).
-- **Kelompok 7 (Medical)**: Navy Gelap (`#0A192F`) + Garis Neon Cyan EKG (`#64FFDA`) steril.
-- **Kelompok 8 (To The Moon)**: Dark Mode Bursa Efek + Bull Green (`#0ECB81`) + Bear Red (`#F6465D`).
-- **Kelompok 9 (Chef)**: Cokelat Kayu Espresso (`#2C1B18`) + Terracotta Oranye (`#D35400`) + Emas Mentega (`#F39C12`).
-
-### 2. Kustomisasi Tipografi & Font
-Mahasiswa dapat mengunduh font gratis (Google Fonts / DaFont berformat `.ttf`) dan menaruhnya di folder `assets/`. Load font di awal fungsi `main`:
-```cpp
-// Contoh memuat font retro / tema khusus
-ImFont* customFont = io.Fonts->AddFontFromFileTTF("assets/pixel_font.ttf", 18.0f);
-```
-
-### 3. Perombakan Paradigma Desain & Tata Letak (Wajib Beda per Kelompok)
-Setiap kelompok **wajib mengadopsi paradigma antarmuka unik** sesuai temanya, BUKAN sekadar form input-output standar:
-1. **Kelompok 1 (Programmer) ➔ Virtual Terminal / IDE Debugger**:
-   - Layout bergaya terminal shell Linux / Neovim.
-   - Dilengkapi **Memory Inspector Panel**: Menampilkan alamat pointer memori node RBT (`0x7ffd...`), kedalaman level (*depth*), dan warna node (`RED`/`BLACK`).
-2. **Kelompok 2 (Gamer) ➔ Game HUD / Arcade Machine**:
-   - Layout bergaya mesin game arcade 80s/90s.
-   - Dilengkapi **Combo Meter & XP Bar**: Bar bertambah setiap menerjemahkan kata, tombol bergaya arcade joystick.
-3. **Kelompok 3 (Jaksel) ➔ Social Media / Chat Messenger**:
-   - Layout bergaya aplikasi chatting (WhatsApp / iMessage).
-   - Pengguna mengetik di kolom pesan bawah, terjemahan dan meme Easter Egg muncul sebagai **"Stiker Balasan"** di bubble chat.
-4. **Kelompok 4 (Wibu/Manga) ➔ Visual Novel / Manga Panel**:
-   - Layout dialog komik / visual novel.
-   - Ada karakter di pojok dengan ekspresi wajah yang berubah (*Sprite Changer*) saat kata kunci terpicu, dan efek teks mengetik (*Typewriter*).
-5. **Kelompok 5 (Campus Life) ➔ Binder Catatan Kuliah & Fitur Boss Key**:
-   - Tampilan berbentuk buku agenda / clipboard catatan dengan sticky notes.
-   - Dilengkapi **Fitur "Boss Key"**: Tombol darurat yang instan menyamarkan aplikasi jadi spreadsheet Excel palsu saat dosen lewat.
-6. **Kelompok 6 (Gen-Z) ➔ Vertical Feed / Smartphone Card**:
-   - Jendela aplikasi berbentuk smartphone rasio vertikal (9:16).
-   - Format kartu geser dengan tombol interaksi Like (❤️) dan sound effect internet khas.
-7. **Kelompok 7 (Medical) ➔ Monitor Pasien ICU / EKG Dashboard**:
-   - Layout didesain persis seperti monitor tanda vital rumah sakit.
-   - Dilengkapi **Live EKG Waveform**: Menggunakan `ImGui::PlotLines`, ada grafik detak jantung berdenyut yang berubah jadi *flatline* jika kata kritis.
-8. **Kelompok 8 (To The Moon) ➔ Bloomberg / Trading Candlestick**:
-   - Layout bursa saham dan exchange kripto.
-   - Dilengkapi simulasi candlestick naik-turun dan widget saldo dompet virtual ($USDT).
-9. **Kelompok 9 (Chef) ➔ Restaurant POS / Recipe Menu**:
-   - Layout layar kasir restoran layar sentuh (*Point of Sale*) dengan tab kategori hidangan.
-   - Easter Egg menampilkan piring saji interaktif yang bisa dipicu aksi "flambé" atau "chop".
-
-### 4. Dekorasi Gimmick Pane
-Area bawah tempat munculnya Easter Egg wajib diberi bingkai tebal (*frame border*) dengan warna menyala, header tema kelompok, atau label animasi interaktif.
+### 1. Aturan UI
+Setiap kelompok wajib membuat UI/UX yang berkaitan dengan tema kelompoknya masing masing, buat sekreatif mungkin, tidak boleh sama dengan template UI/UX yang sudah tersedia
 
 ---
 
