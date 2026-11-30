@@ -209,18 +209,6 @@ cmake --build .
 kamus_app.exe      # (Windows)
 ```
 
----
-
-## 📊 Rubrik Penilaian (Total: 100% + 10% Bonus)
-
-| Kategori | Bobot | Indikator Penilaian |
-| :--- | :---: | :--- |
-| **1. Algoritma & Struktur Data Mandiri** | **40%** | • Keberhasilan implementasi RBT / Hash Map murni tanpa STL map.<br>• Logika rotasi/balancing atau hashing/collision/rehashing berjalan presisi.<br>• Pointer & alokasi memori bersih (destruktor melepas seluruh node dengan `delete`). |
-| **2. Fungsionalitas GUI & Integrasi Kamus** | **25%** | • UI desktop berjalan mulus dan stabil.<br>• Switch bahasa (ID ⇄ EN) bekerja presisi.<br>• Input kata secara tepat memicu terjemahan & gimmick yang relevan.<br>• Penanganan kata yang tidak terdaftar tidak menimbulkan crash. |
-| **3. Kreativitas & Kesesuaian Tema** | **20%** | • Memiliki minimal **10 - 15 kata khusus** sesuai tema kelompok.<br>• Variasi Easter Egg unik (gambar, suara, animasi, interaksi, atau link eksternal).<br>• Penerapan Polimorfisme C++ pada class Easter Egg. |
-| **4. Dokumentasi & Sesi Demo / QnA** | **15%** | • README memuat cara build dan daftar cheat sheet kata kunci gimmick.<br>• Setiap anggota kelompok mampu menjelaskan baris kode dan algoritma saat diuji asdos. |
-| **Bonus (Opsional)** | **+10%** | Autocomplete kata saat mengetik, atau visualizer struktur data (grafik RBT/Hash bucket di UI). |
-
 
 ---
 *Selamat Berkarya dan Sukses Menjalani Tugas Besar Struktur Data!*
